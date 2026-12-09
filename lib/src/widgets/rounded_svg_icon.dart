@@ -28,8 +28,17 @@ class RoundedSvgIcon extends StatelessWidget {
       alignment: .center,
       padding: padding,
       margin: margin,
-      decoration: BoxDecoration(color: backgroundColor, borderRadius: defaultBorderRadius),
-      child: SvgPicture.asset(icon, width: size, height: size, color: iconColor, fit: fit),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: defaultBorderRadius,
+      ),
+      child: SvgPicture.asset(
+        icon,
+        width: size,
+        height: size,
+        color: iconColor,
+        fit: fit,
+      ),
     );
   }
 }
