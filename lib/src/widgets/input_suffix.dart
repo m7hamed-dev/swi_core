@@ -1,6 +1,6 @@
 import 'package:swi_core/src/widgets/input_clear_icon.dart';
 import 'package:swi_core/src/widgets/input_eye_or_splash_eye.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class InputSuffix extends StatelessWidget {
   const InputSuffix({

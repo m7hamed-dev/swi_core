@@ -1,5 +1,5 @@
 import 'package:swi_core/swi_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CloserDiv extends StatelessWidget {
   const CloserDiv({super.key});

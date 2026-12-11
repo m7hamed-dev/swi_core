@@ -1,5 +1,5 @@
 import 'package:swi_core/src/constants/values.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 class CircularLoading extends StatelessWidget {
   const CircularLoading({super.key, this.padding});

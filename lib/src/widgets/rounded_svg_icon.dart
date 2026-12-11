@@ -1,5 +1,5 @@
 import 'package:swi_core/swi_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class RoundedSvgIcon extends StatelessWidget {
@@ -36,7 +36,7 @@ class RoundedSvgIcon extends StatelessWidget {
         icon,
         width: size,
         height: size,
-        color: iconColor,
+        colorFilter: iconColor == null ? null : ColorFilter.mode(iconColor!, BlendMode.srcIn),
         fit: fit,
       ),
     );

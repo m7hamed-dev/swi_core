@@ -4,7 +4,7 @@ abstract class ApiConsumer<ResponseType> {
 
   /// Creates an instance of [ApiConsumer].
   ///
-  /// The [baseURL] is the base URL of the API, and [accessToken] is the
+  /// The `baseURL` is the base URL of the API, and `accessToken` is the
   /// access token used for authentication.
   const ApiConsumer();
 
@@ -32,7 +32,7 @@ abstract class ApiConsumer<ResponseType> {
   /// Sends a PUT request to update a resource.
   ///
   /// The [path] parameter specifies the endpoint for updating the resource,
-  /// and [id] is the identifier of the resource to be updated.
+  /// and `id` is the identifier of the resource to be updated.
   ///
   /// The [body] parameter contains the request body data as a map.
   ///

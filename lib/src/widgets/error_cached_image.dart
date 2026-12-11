@@ -1,5 +1,5 @@
 import 'package:swi_core/src/constants/app_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ErrorCachedImage extends StatelessWidget {
   const ErrorCachedImage({super.key});

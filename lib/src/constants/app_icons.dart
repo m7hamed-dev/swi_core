@@ -19,7 +19,7 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 ///
 /// Not here: the logo, the language flags and the empty-state illustrations.
 /// Iconsax has no equivalent for any of them, so they stay as SVG assets in
-/// [AppAssets] and are still drawn with `SvgIcon`.
+/// the apps' `AppAssets` and are still drawn with `SvgIcon`.
 class AppIcons {
   const AppIcons._();
 
