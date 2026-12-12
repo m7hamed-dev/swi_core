@@ -33,6 +33,7 @@ export 'src/network/api_response.dart';
 export 'src/network/dio_consumer.dart';
 export 'src/network/dio_make_request.dart';
 export 'src/network/exception_to_message.dart';
+export 'src/network/failure_kind.dart';
 export 'src/network/general_exceptions.dart';
 export 'src/network/make_request.dart';
 export 'src/network/network_status.dart';

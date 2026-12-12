@@ -209,6 +209,63 @@ void main() {
     expect(bad.isServerError, isTrue);
     expect(bad.isSuccess, isFalse);
   });
+
+  group('why a call failed', () {
+    DioException thrown(DioExceptionType type, {int? status}) => DioException(
+      requestOptions: RequestOptions(path: '/x'),
+      type: type,
+      response: status == null ? null : Response(requestOptions: RequestOptions(path: '/x'), statusCode: status),
+    );
+
+    test('a slow server is a timeout, not a lost connection; and says so', () {
+      for (final type in [
+        DioExceptionType.connectionTimeout,
+        DioExceptionType.sendTimeout,
+        DioExceptionType.receiveTimeout,
+      ]) {
+        expect(FailureKind.fromException(thrown(type)), FailureKind.timeout);
+        expect(ExceptionToMessage.message(thrown(type)), contains('لم يستجب'));
+      }
+      expect(FailureKind.fromException(thrown(DioExceptionType.connectionError)), FailureKind.connection);
+      expect(ExceptionToMessage.message(thrown(DioExceptionType.connectionError)), 'حدث خطأ في الاتصال بالخادم');
+    });
+
+    test('a refusal by its status', () {
+      expect(FailureKind.fromException(thrown(DioExceptionType.badResponse, status: 422)), FailureKind.validation);
+      expect(FailureKind.fromStatus(400), FailureKind.validation);
+      expect(FailureKind.fromStatus(401), FailureKind.unauthorized);
+      expect(FailureKind.fromStatus(403), FailureKind.forbidden);
+      expect(FailureKind.fromStatus(404), FailureKind.notFound);
+      expect(FailureKind.fromStatus(503), FailureKind.server);
+      expect(FailureKind.fromStatus(0), FailureKind.unknown);
+      expect(FailureKind.server.isTransient, isTrue);
+      expect(FailureKind.validation.isTransient, isFalse);
+    });
+
+    test('a Left given no kind reads it from its status; one given a kind keeps it', () {
+      expect(const Left<int>(statusCode: 422).kind, FailureKind.validation);
+      expect(const Left<int>(kind: FailureKind.offline).kind, FailureKind.offline);
+    });
+
+    test('the request carries the kind to the app', () async {
+      final offline = await const DioMakeRequest(networkStatus: _Offline()).call<int>(() async => throw StateError(''), (_) => 1);
+      expect((offline as Left).kind, FailureKind.offline);
+
+      const online = DioMakeRequest(networkStatus: _Online());
+      final slow = await online.call<int>(() async => throw thrown(DioExceptionType.receiveTimeout), (_) => 1);
+      expect((slow as Left).kind, FailureKind.timeout);
+
+      final refused = await online.call<int>(
+        () async => const APiResponseError(code: 422, error: 'الاسم مطلوب'),
+        (_) => 1,
+      );
+      expect((refused as Left).kind, FailureKind.validation);
+      expect(refused.msg, 'الاسم مطلوب');
+
+      final caught = await DioConsumer(dio: Dio()..httpClientAdapter = _Throws(thrown(DioExceptionType.connectionTimeout))).find('/x');
+      expect((caught as APiResponseError).kind, FailureKind.timeout);
+    });
+  });
 }
 
 class _Online implements NetworkStatus {
@@ -242,6 +299,20 @@ class _Reply implements HttpClientAdapter {
       },
     );
   }
+
+  @override
+  void close({bool force = false}) {}
+
+}
+
+/// Fails every request with [error], as the network would.
+class _Throws implements HttpClientAdapter {
+  _Throws(this.error);
+  final DioException error;
+
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) =>
+      Future.error(error);
 
   @override
   void close({bool force = false}) {}

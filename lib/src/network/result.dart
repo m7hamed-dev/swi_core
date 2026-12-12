@@ -1,3 +1,5 @@
+import 'package:swi_core/src/network/failure_kind.dart';
+
 /// The outcome of one call: a value, or a message saying why there is none.
 ///
 /// Consumed with [fold] so neither branch can be forgotten.
@@ -24,11 +26,18 @@ class Right<T> extends Result<T> {
   R fold<R>({required R Function(T data) onRight, required R Function(String msg) onLeft}) => onRight(result);
 }
 
-/// The call failed; [msg] is already fit to show a user.
+/// The call failed; [msg] is already fit to show a user, and [kind] says
+/// why, for the screen to offer the right way out.
 class Left<T> extends Result<T> {
-  const Left({this.statusCode = 0, String message = ''}) : super(msg: message, code: statusCode);
+  const Left({this.statusCode = 0, String message = '', FailureKind? kind})
+    : _kind = kind,
+      super(msg: message, code: statusCode);
 
   final int statusCode;
+  final FailureKind? _kind;
+
+  /// Why it failed: as given, else read from the status.
+  FailureKind get kind => _kind ?? FailureKind.fromStatus(statusCode);
 
   @override
   R fold<R>({required R Function(T data) onRight, required R Function(String msg) onLeft}) => onLeft(msg);

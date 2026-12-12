@@ -1,3 +1,5 @@
+import 'package:swi_core/src/network/failure_kind.dart';
+
 class APiResponse<T> {
   const APiResponse({required this.statusCode, required this.data, required this.msg});
 
@@ -20,10 +22,16 @@ class APiResponse<T> {
 }
 
 class APiResponseError extends APiResponse<String> {
-  const APiResponseError({required this.code, required this.error}) : super(statusCode: code, data: error, msg: error);
+  const APiResponseError({required this.code, required this.error, FailureKind? kind})
+    : _kind = kind,
+      super(statusCode: code, data: error, msg: error);
 
   final int code;
   final String error;
+  final FailureKind? _kind;
+
+  /// Why it failed: as given, else read from the status.
+  FailureKind get kind => _kind ?? FailureKind.fromStatus(code);
 
   @override
   String get userFriendlyMessage {

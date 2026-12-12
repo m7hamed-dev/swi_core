@@ -4,6 +4,7 @@ import 'package:swi_core/src/network/api_consumer.dart';
 import 'package:swi_core/src/network/status_code.dart';
 import 'package:swi_core/src/network/exception_to_message.dart';
 import 'package:swi_core/src/network/api_message_model.dart';
+import 'package:swi_core/src/network/failure_kind.dart';
 import 'package:swi_core/src/network/server_error_message.dart';
 
 class DioConsumer implements ApiConsumer<APiResponse> {
@@ -87,7 +88,7 @@ class DioConsumer implements ApiConsumer<APiResponse> {
   /// refused request looked like one that never reached the server.
   APiResponseError _exceptionError(Object e) {
     final code = e is DioException ? e.response?.statusCode ?? 0 : 0;
-    return APiResponseError(error: ExceptionToMessage.message(e), code: code);
+    return APiResponseError(error: ExceptionToMessage.message(e), code: code, kind: FailureKind.fromException(e));
   }
 
   /// The server's own reason rather than the HTTP reason phrase
