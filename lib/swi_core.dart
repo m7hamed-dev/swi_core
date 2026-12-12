@@ -39,6 +39,7 @@ export 'src/network/failure_kind.dart';
 export 'src/network/general_exceptions.dart';
 export 'src/network/make_request.dart';
 export 'src/network/network_status.dart';
+export 'src/network/request_first_make_request.dart';
 export 'src/network/result.dart';
 export 'src/network/server_error_message.dart';
 export 'src/network/smart_handler.dart';

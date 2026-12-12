@@ -25,7 +25,7 @@ class DioConsumer implements ApiConsumer<APiResponse> {
   @override
   Future<APiResponse> find(String path, {Map<String, dynamic>? queryParameters, Map<String, String>? headers}) async {
     try {
-      final response = await dio.get(path, queryParameters: queryParameters);
+      final response = await dio.get(path, queryParameters: queryParameters, options: Options(headers: headers));
       if (isSucces(response.statusCode)) return _resposnseSuccess(response);
       return _responseError(response);
     } catch (e) {
@@ -51,7 +51,12 @@ class DioConsumer implements ApiConsumer<APiResponse> {
     Map<String, String>? headers,
   }) async {
     try {
-      final response = await dio.post(path, data: body);
+      final response = await dio.post(
+        path,
+        data: body,
+        queryParameters: queryParameters,
+        options: Options(headers: headers),
+      );
       if (isSucces(response.statusCode)) return _resposnseSuccess(response);
       return _responseError(response);
     } catch (e) {
@@ -67,7 +72,12 @@ class DioConsumer implements ApiConsumer<APiResponse> {
     Map<String, String>? headers,
   }) async {
     try {
-      final response = await dio.put(path, data: body);
+      final response = await dio.put(
+        path,
+        data: body,
+        queryParameters: queryParameters,
+        options: Options(headers: headers),
+      );
       if (isSucces(response.statusCode)) return _resposnseSuccess(response);
       return _responseError(response);
     } catch (e) {
