@@ -1,3 +1,5 @@
+import 'package:swi_core/src/widgets/app_check_mark.dart';
+import 'package:swi_core/src/constants/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum TrackingInputLevel { normal, bad, good, excellent }
@@ -11,18 +13,16 @@ class IconTrackingInput extends StatelessWidget {
   Widget build(BuildContext context) {
     final icon = switch (level) {
       TrackingInputLevel.bad => const Icon(
-        Icons.error,
+        AppIcons.error,
         size: size,
         color: Colors.red,
       ),
-      TrackingInputLevel.good => const Icon(
-        Icons.check,
-        size: size,
+      TrackingInputLevel.good => const AppCheckMark(
         color: Color.fromARGB(255, 8, 8, 212),
       ),
       //
       TrackingInputLevel.excellent => const Icon(
-        Icons.check_circle,
+        AppIcons.checkCircle,
         size: size,
         color: Color.fromARGB(255, 11, 115, 15),
       ),

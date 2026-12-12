@@ -56,8 +56,9 @@ class AppColors {
   static const Color textDisabled = Color(0xFF9E9E9E);
 
   // Primary & Background
-  // static const Color primaryDark = Color(0xFF0f1520);
-  static const Color primaryDark = Color(0xFF1D1F2B);
+  /// The dark surface. Kept for its callers; new code reads the theme,
+  /// which is built from `AppTokens.dark`.
+  static const Color primaryDark = Color(0xFF1E293B);
   static const Color cardBackground = Color(0xFFf5f7fa);
 
   // Status Colors
@@ -105,13 +106,13 @@ class AppColors {
   //! Web chrome
   static const Color webHeader = Color(0xFFF9FAFB);
 
-  // Dark Mode Colors
-  static const Color darkPrimary = Color(0xFF121212);
-  static const Color darkSecondary = Color(0xFF1E1E1E);
-  static const Color darkSurface = Color(0xFF121212);
-  static const Color darkBackground = Color(0xFF000000);
+  // Dark Mode Colors: the slate of `AppTokens.dark`, not black.
+  static const Color darkPrimary = Color(0xFF0F172A);
+  static const Color darkSecondary = Color(0xFF1E293B);
+  static const Color darkSurface = Color(0xFF1E293B);
+  static const Color darkBackground = Color(0xFF0F172A);
   static const Color darkOnPrimary = Color(0xFFFFFFFF);
-  static const Color darkOnSecondary = Color(0xFFFFFFFF);
-  static const Color darkOnSurface = Color(0xFFFFFFFF);
-  static const Color darkOnBackground = Color(0xFFFFFFFF);
+  static const Color darkOnSecondary = Color(0xFFE2E8F0);
+  static const Color darkOnSurface = Color(0xFFE2E8F0);
+  static const Color darkOnBackground = Color(0xFFE2E8F0);
 }

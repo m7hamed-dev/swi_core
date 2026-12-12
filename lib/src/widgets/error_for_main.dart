@@ -1,3 +1,4 @@
+import 'package:swi_core/src/constants/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ErrorForMain extends StatelessWidget {
@@ -16,7 +17,7 @@ class ErrorForMain extends StatelessWidget {
             child: Column(
               mainAxisAlignment: .center,
               children: [
-                const Icon(Icons.error_outline, color: Colors.red, size: 60),
+                const Icon(AppIcons.error, color: Colors.red, size: 60),
                 const SizedBox(height: 16),
                 const Text(
                   'عذراً، حدث خطأ غير متوقع',

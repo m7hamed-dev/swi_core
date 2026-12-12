@@ -1,3 +1,4 @@
+import 'package:swi_core/src/constants/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ClearInpptText extends StatelessWidget {
@@ -17,7 +18,7 @@ class ClearInpptText extends StatelessWidget {
     }
     if (controller != null && controller!.text.isNotEmpty) {
       return IconButton(
-        icon: const Icon(Icons.clear, size: 14, color: Colors.grey),
+        icon: const Icon(AppIcons.close, size: 14, color: Colors.grey),
         padding: const .symmetric(horizontal: 20),
         onPressed: () {
           controller!.clear();
