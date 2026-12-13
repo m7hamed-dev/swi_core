@@ -34,6 +34,32 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('a badge is a dot to see and words to hear', (tester) async {
+      final semantics = tester.ensureSemantics();
+      Widget page(String? badge) => app(
+        Scaffold(
+          bottomNavigationBar: FloatingNavBar(
+            items: [
+              NavBarItem(icon: AppIcons.notification, label: 'News', badge: badge),
+              const NavBarItem(icon: AppIcons.settings, label: 'Settings'),
+            ],
+            selectedIndex: 1,
+            onSelected: (_) {},
+          ),
+        ),
+      );
+      double scale(int tab) => tester.widgetList<AnimatedScale>(find.byType(AnimatedScale)).elementAt(tab).scale;
+
+      await tester.pumpWidget(page(null));
+      expect([scale(0), scale(1)], [0, 0]);
+      expect(find.bySemanticsLabel('News'), findsOneWidget);
+      await tester.pumpWidget(page('unread'));
+      await tester.pumpAndSettle();
+      expect([scale(0), scale(1)], [1, 0]);
+      expect(find.bySemanticsLabel('News, unread'), findsOneWidget);
+      semantics.dispose();
+    });
+
     testWidgets('the body runs under it and knows how much it covers', (tester) async {
       late double covered;
       await tester.pumpWidget(

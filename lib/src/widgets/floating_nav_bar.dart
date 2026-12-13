@@ -9,10 +9,14 @@ import 'package:swi_core/src/constants/app_typography.dart';
 /// One tab of a [FloatingNavBar].
 @immutable
 class NavBarItem {
-  const NavBarItem({required this.icon, required this.label});
+  const NavBarItem({required this.icon, required this.label, this.badge});
 
   final IconData icon;
   final String label;
+
+  /// What a dot on the icon stands for, such as "unread ones"; null for no
+  /// dot. Read out after the label.
+  final String? badge;
 }
 
 /// The bottom bar of both apps on a phone: a glass capsule floating over the
@@ -137,7 +141,7 @@ class _Tab extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: item.label,
+      label: [item.label, ?item.badge].join(', '),
       excludeSemantics: true,
       onTap: onTap,
       child: InkWell(
@@ -154,7 +158,30 @@ class _Tab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 2.0,
             children: [
-              Icon(item.icon, size: 22.0, color: color),
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Icon(item.icon, size: 22.0, color: color),
+                  PositionedDirectional(
+                    top: -1.0,
+                    end: -2.0,
+                    child: AnimatedScale(
+                      scale: item.badge == null ? 0 : 1,
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOut,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: tokens.primaryText,
+                          shape: BoxShape.circle,
+                          // Cut out of the icon under it.
+                          border: Border.all(color: tokens.surface, width: 1.5),
+                        ),
+                        child: const SizedBox.square(dimension: 10.0),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4.0),
                 // A long name, or large text, shrinks to its tab instead of
