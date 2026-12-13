@@ -28,6 +28,8 @@ export 'src/helpers/sum_doubles.dart';
 export 'src/helpers/sum_strings.dart';
 export 'src/helpers/tax_calc.dart';
 export 'src/helpers/validations.dart';
+export 'src/location/permission_queue.dart';
+export 'src/location/phone_location.dart';
 export 'src/logging/app_log.dart';
 export 'src/network/api_consumer.dart';
 export 'src/network/api_message_model.dart';

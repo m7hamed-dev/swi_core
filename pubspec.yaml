@@ -14,6 +14,7 @@ dependencies:
   dio: ^5.9.1
   flutter_secure_storage: ^11.2.0
   flutter_svg: ^2.2.3
+  geolocator: ^14.1.1
   image_picker: ^1.2.1
   iconsax: ^0.0.8
   intl: ^0.20.2
@@ -22,6 +23,8 @@ dependencies:
   cupertino_ui: any
 
 dev_dependencies:
+  geolocator_platform_interface: any
+  plugin_platform_interface: any
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
