@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:swi_core/swi_core.dart';
@@ -63,6 +64,23 @@ void main() {
         final capsule = tester.getRect(find.byType(ClipRRect).first).bottom;
         // The three buttons (48) are never covered.
         expect(screen - capsule, greaterThanOrEqualTo(inset >= 40 ? inset : 12.0));
+      });
+    }
+
+    for (final brightness in Brightness.values) {
+      testWidgets('the phone\'s own icons, at both ends, read on a ${brightness.name} page', (tester) async {
+        await tester.pumpWidget(app(Scaffold(bottomNavigationBar: bar()), brightness: brightness));
+        final icons = brightness == Brightness.light ? Brightness.dark : Brightness.light;
+        final style = tester
+            .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+              find.descendant(
+                of: find.byType(FloatingNavBar),
+                matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+              ),
+            )
+            .value;
+        expect(style.statusBarIconBrightness, icons);
+        expect(style.systemNavigationBarIconBrightness, icons);
       });
     }
 

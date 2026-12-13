@@ -51,7 +51,13 @@ class FloatingNavBar extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // The phone's own buttons, where it has them, sit on the page under the
       // capsule: dark on a light page. They were white on white.
+      //
+      // And the status bar's, for a page with no app bar to set them: left
+      // out here, Android drew them white, on white.
       value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
         systemNavigationBarColor: Colors.transparent,
         systemNavigationBarContrastEnforced: false,
         systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
