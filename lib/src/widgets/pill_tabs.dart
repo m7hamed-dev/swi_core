@@ -12,6 +12,7 @@ class PillTabs extends StatelessWidget {
     required this.onSelected,
     this.floating = false,
     this.padding = EdgeInsets.zero,
+    this.selectedColor,
   });
 
   final List<String> tabs;
@@ -22,11 +23,17 @@ class PillTabs extends StatelessWidget {
   final bool floating;
   final EdgeInsetsGeometry padding;
 
+  /// The current one's fill, with white text on it: the app's own colour, for
+  /// a bar that should look like the rest of the app rather than dark.
+  final Color? selectedColor;
+
   static const double height = 44.0;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppTokens.of(Theme.of(context).brightness);
+    final selectedFill = selectedColor ?? tokens.text;
+    final selectedText = selectedColor == null ? tokens.background : const Color(0xFFFFFFFF);
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       clipBehavior: Clip.none,
@@ -47,7 +54,7 @@ class PillTabs extends StatelessWidget {
                 ),
                 child: Material(
                   key: Key(tab),
-                  color: index == selectedIndex ? tokens.text : tokens.surface,
+                  color: index == selectedIndex ? selectedFill : tokens.surface,
                   shape: const StadiumBorder(),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
@@ -63,7 +70,7 @@ class PillTabs extends StatelessWidget {
                             tab,
                             style: AppTypography.label.copyWith(
                               fontWeight: index == selectedIndex ? FontWeight.w600 : FontWeight.w500,
-                              color: index == selectedIndex ? tokens.background : tokens.textMuted,
+                              color: index == selectedIndex ? selectedText : tokens.textMuted,
                             ),
                           ),
                         ),
