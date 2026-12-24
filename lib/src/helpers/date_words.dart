@@ -10,6 +10,10 @@ class DateWords {
 
   final bool arabic;
 
+  /// What "today" is counted from. Fixed in tests, whose pictures would
+  /// otherwise change with the day they are run on.
+  static DateTime Function() clock = DateTime.now;
+
   static DateTime? _parse(String value) => DateTime.tryParse(value.trim())?.toLocal();
 
   static bool _hasTime(String value) => value.contains(':');
@@ -30,12 +34,18 @@ class DateWords {
   }
 
   /// The day and its time: "أمس · 09:34", or the day alone when it came
-  /// without one.
-  String dayAndTime(String value, {DateTime? now}) {
-    final day = heading(value, now: now);
+  /// without one. Without its [weekday] where there is little room.
+  String dayAndTime(String value, {DateTime? now, bool weekday = true}) {
+    final day = _day(value, now: now, weekday: weekday);
     if (day == null) return value;
     return _hasTime(value) ? joinLine([day, time(value)]) : day;
   }
+
+  /// The month of [date]: "سبتمبر", with its year when it is not this one.
+  String month(DateTime date, {DateTime? now}) => [
+    (arabic ? _monthsAr : _monthsEn)[date.month - 1],
+    if (date.year != (now ?? clock()).year) '${date.year}',
+  ].join(' ');
 
   /// For a column of dates, which is read down and compared: "2026-09-24" and
   /// "09:34". The second is empty when there is no time.
@@ -51,7 +61,7 @@ class DateWords {
   String? _day(String value, {required bool weekday, DateTime? now}) {
     final date = _parse(value);
     if (date == null) return null;
-    final today = now ?? DateTime.now();
+    final today = now ?? clock();
     // By calendar day, in UTC so that a clock change does not lose an hour.
     final days = DateTime.utc(
       today.year,

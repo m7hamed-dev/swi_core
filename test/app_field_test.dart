@@ -29,6 +29,42 @@ void main() {
     expect((tester.getSize(find.byType(AppPickerField)).height - input).abs(), lessThanOrEqualTo(2.0));
   });
 
+  group('a segmented switch shares its width', () {
+    Future<List<double>> widths(WidgetTester tester, List<String> labels, {double width = 320.0}) async {
+      await tester.pumpWidget(
+        _host(
+          AppSegmented<int>(
+            segments: [for (final (i, label) in labels.indexed) AppSegment(value: i, label: label)],
+            selected: 0,
+            onSelected: (_) {},
+          ),
+          width: width,
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      return [for (final segment in tester.widgetList<Text>(find.byType(Text))) segment.data!]
+          .map((label) => tester.getSize(find.ancestor(of: find.text(label), matching: find.byType(AnimatedContainer))).width)
+          .toList();
+    }
+
+    testWidgets('equally while every label fits', (tester) async {
+      final [one, two] = await widths(tester, ['one', 'two']);
+      expect(one, two);
+    });
+
+    testWidgets('by the labels when one is long', (tester) async {
+      final [short, long] = await widths(tester, ['one', 'a much longer label'], width: 300.0);
+      expect(long, greaterThan(short));
+      expect(short + long, closeTo(300.0 - 8.0, .01));
+    });
+
+    testWidgets('and stays inside it when there is no room at all', (tester) async {
+      final narrow = await widths(tester, ['first of three', 'second of three', 'third of three'], width: 150.0);
+      expect(narrow.reduce((a, b) => a + b), closeTo(150.0 - 8.0, .01));
+      await widths(tester, ['first of three', 'second of three', 'third of three'], width: 40.0);
+    });
+  });
+
   testWidgets('a segment is chosen once, and the chosen one takes no tap', (tester) async {
     final chosen = <int>[];
     await tester.pumpWidget(

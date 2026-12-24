@@ -199,6 +199,8 @@ ThemeData buildAppTheme(
       hintStyle: AppTypography.fieldText.copyWith(color: t.textMuted),
       labelStyle: AppTypography.fieldText.copyWith(color: t.textMuted),
       errorStyle: AppTypography.caption.copyWith(color: t.error),
+      // Told in full: one line cut off what was wrong on a narrow phone.
+      errorMaxLines: 3,
       prefixIconColor: t.textMuted,
       suffixIconColor: t.textMuted,
       contentPadding: const EdgeInsets.all(14.0),
