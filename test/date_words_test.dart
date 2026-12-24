@@ -26,9 +26,31 @@ void main() {
     expect(DateWords.columns('2026-12-24'), ('2026-12-24', ''));
   });
 
+  test('the weekday is left out where there is little room', () {
+    expect(
+      en.dayAndTime('2026-12-20 09:05:00', now: now, weekday: false),
+      '\u206820 Dec\u2069 · \u206809:05\u2069',
+    );
+  });
+
+  test('today follows the clock given', () {
+    addTearDown(() => DateWords.clock = DateTime.now);
+    DateWords.clock = () => now;
+    expect(ar.day('2026-12-24 09:00:00'), 'اليوم');
+  });
+
   test('a line leaves out what is missing', () {
     expect(joinLine(['a', '', null, 'b']), '\u2068a\u2069 · \u2068b\u2069');
     expect(joinLine(const []), '');
+  });
+
+  test('a line inside a line keeps its order', () {
+    expect(joinLine(['a', joinLine(['b', 'c'])]), joinLine(['a', 'b', 'c']));
+  });
+
+  test('a month, with its year when it is not this one', () {
+    expect(ar.month(DateTime(2026, 9), now: now), 'سبتمبر');
+    expect(en.month(DateTime(2025, 9), now: now), 'Sep 2025');
   });
 
   test('what is not a date comes back as it came', () {
