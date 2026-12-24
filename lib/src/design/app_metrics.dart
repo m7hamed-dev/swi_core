@@ -34,6 +34,8 @@ class AppRadii {
   static const BorderRadius smallAll = BorderRadius.all(Radius.circular(small));
   static const BorderRadius controlAll = BorderRadius.all(Radius.circular(control));
   static const BorderRadius cardAll = BorderRadius.all(Radius.circular(card));
+  /// A panel that floats over a map.
+  static const BorderRadius sheetAll = BorderRadius.all(Radius.circular(sheet));
   static const BorderRadius sheetTop = BorderRadius.vertical(top: Radius.circular(sheet));
 }
 

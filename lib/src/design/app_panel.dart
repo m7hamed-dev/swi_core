@@ -145,7 +145,7 @@ class AppSheetHandle extends StatelessWidget {
       child: Container(
         width: 36.0,
         height: 4.0,
-        margin: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.sm),
+        margin: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         decoration: BoxDecoration(color: context.appTokens.border, borderRadius: BorderRadius.circular(2.0)),
       ),
     );

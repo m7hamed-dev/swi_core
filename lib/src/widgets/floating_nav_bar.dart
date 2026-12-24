@@ -100,18 +100,24 @@ class FloatingNavBar extends StatelessWidget {
                         height: height - 8.0,
                         child: Material(
                           type: MaterialType.transparency,
-                          child: Row(
-                            children: [
-                              for (final (index, item) in items.indexed)
-                                Expanded(
-                                  child: _Tab(
-                                    item: item,
-                                    selected: index == selectedIndex,
-                                    tokens: tokens,
-                                    onTap: () => onSelected(index),
-                                  ),
-                                ),
-                            ],
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              final labelSize = _Tab.fittingLabelSize(context, items, constraints.maxWidth / items.length);
+                              return Row(
+                                children: [
+                                  for (final (index, item) in items.indexed)
+                                    Expanded(
+                                      child: _Tab(
+                                        item: item,
+                                        labelSize: labelSize,
+                                        selected: index == selectedIndex,
+                                        tokens: tokens,
+                                        onTap: () => onSelected(index),
+                                      ),
+                                    ),
+                                ],
+                              );
+                            },
                           ),
                         ),
                       ),
@@ -128,12 +134,48 @@ class FloatingNavBar extends StatelessWidget {
 }
 
 class _Tab extends StatelessWidget {
-  const _Tab({required this.item, required this.selected, required this.tokens, required this.onTap});
+  const _Tab({
+    required this.item,
+    required this.labelSize,
+    required this.selected,
+    required this.tokens,
+    required this.onTap,
+  });
 
   final NavBarItem item;
+  final double labelSize;
   final bool selected;
   final AppTokens tokens;
   final VoidCallback onTap;
+
+  static const double _labelPadding = 4.0;
+  static const double _labelSize = 11.5;
+
+  static TextStyle _labelStyle(double size, {required bool selected}) => AppTypography.labelSmall.copyWith(
+    fontSize: size,
+    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+  );
+
+  static TextScaler _scaler(BuildContext context) => MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2);
+
+  /// The size at which the longest name fits its tab, for all of them: each
+  /// shrunk by itself, "Refrigerators" came out half the size of "More".
+  static double fittingLabelSize(BuildContext context, List<NavBarItem> items, double tabWidth) {
+    var widest = 0.0;
+    for (final item in items) {
+      final painter = TextPainter(
+        text: TextSpan(text: item.label, style: _labelStyle(_labelSize, selected: true)),
+        textDirection: Directionality.of(context),
+        textScaler: _scaler(context),
+        maxLines: 1,
+      )..layout();
+      widest = math.max(widest, painter.width);
+      painter.dispose();
+    }
+    final room = tabWidth - _labelPadding * 2;
+    // Not under 9: past that the one long name shrinks alone.
+    return widest <= room ? _labelSize : math.max(_labelSize * room / widest, 9.0);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +225,7 @@ class _Tab extends StatelessWidget {
                 ],
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                padding: const EdgeInsets.symmetric(horizontal: _labelPadding),
                 // A long name, or large text, shrinks to its tab instead of
                 // being cut.
                 child: FittedBox(
@@ -191,12 +233,8 @@ class _Tab extends StatelessWidget {
                   child: Text(
                     item.label,
                     maxLines: 1,
-                    textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
-                    style: AppTypography.labelSmall.copyWith(
-                      fontSize: 11.5,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: color,
-                    ),
+                    textScaler: _scaler(context),
+                    style: _labelStyle(labelSize, selected: selected).copyWith(color: color),
                   ),
                 ),
               ),

@@ -11,15 +11,16 @@ class StatusLabel extends StatelessWidget {
   final double fontSize;
 
   /// [color] as text: the same hue, darker on light and lighter on dark until
-  /// it reads. The server sends any colour, a pale yellow among them.
-  static Color readable(Color color, Brightness brightness) {
+  /// it reads. The server sends any colour, a pale yellow among them. On a wash
+  /// of the colour itself, ask for more [contrast] than on the bare page.
+  static Color readable(Color color, Brightness brightness, {double contrast = 4.6}) {
     final dark = brightness == Brightness.dark;
     final ground = dark ? 0.018 : 1.0;
     var hsl = HSLColor.fromColor(color.withValues(alpha: 1));
     for (var i = 0; i < 20; i++) {
       final lum = hsl.toColor().computeLuminance();
-      final contrast = dark ? (lum + .05) / (ground + .05) : (ground + .05) / (lum + .05);
-      if (contrast >= 4.6) break;
+      final reached = dark ? (lum + .05) / (ground + .05) : (ground + .05) / (lum + .05);
+      if (reached >= contrast) break;
       final next = (hsl.lightness + (dark ? .04 : -.04)).clamp(0.0, 1.0);
       hsl = hsl.withLightness(next);
     }

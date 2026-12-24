@@ -12,6 +12,10 @@ abstract class Result<T> {
   /// HTTP status the call came back with, or 0 when it never reached the wire.
   final int code;
 
+  /// Why it failed, for the screen to offer the right way out; null when it
+  /// did not.
+  FailureKind? get failure => null;
+
   R fold<R>({required R Function(T data) onRight, required R Function(String msg) onLeft});
 }
 
@@ -38,6 +42,9 @@ class Left<T> extends Result<T> {
 
   /// Why it failed: as given, else read from the status.
   FailureKind get kind => _kind ?? FailureKind.fromStatus(statusCode);
+
+  @override
+  FailureKind get failure => kind;
 
   @override
   R fold<R>({required R Function(T data) onRight, required R Function(String msg) onLeft}) => onLeft(msg);

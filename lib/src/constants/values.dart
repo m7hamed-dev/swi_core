@@ -40,7 +40,8 @@ const paddingHorizontalAllXLarge = EdgeInsets.symmetric(horizontal: defaultPaddi
 
 //! border radius
 const defaultBorderRadiusSmall = BorderRadius.all(Radius.circular(4.0));
-const defaultBorderRadius = BorderRadius.all(Radius.circular(8.0));
+/// A control's corner, the same as the design system's `AppRadii.control`.
+const defaultBorderRadius = BorderRadius.all(Radius.circular(12.0));
 const defaultBorderRadiusMedium = BorderRadius.all(Radius.circular(16.0));
 const defaultBorderRadiusLarge = BorderRadius.all(Radius.circular(24.0));
 const defaultBorderRadiusXLarge = BorderRadius.all(Radius.circular(32.0));

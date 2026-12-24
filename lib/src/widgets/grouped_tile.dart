@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:swi_core/src/constants/app_tokens.dart';
+import 'package:swi_core/src/design/app_metrics.dart';
 
 /// One row of a grouped list: rows share one surface, a hairline between
 /// them, its corners round at the group's two ends. In place of a bordered
@@ -29,7 +30,7 @@ class GroupedTile extends StatelessWidget {
   final Color? color;
   final EdgeInsetsGeometry padding;
 
-  static const radius = Radius.circular(18.0);
+  static const radius = Radius.circular(AppRadii.card);
   static const defaultPadding = EdgeInsets.symmetric(horizontal: 16.0);
 
   @override
