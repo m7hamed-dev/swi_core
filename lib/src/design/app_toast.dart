@@ -5,7 +5,8 @@ import 'package:swi_core/src/constants/app_typography.dart';
 import 'package:swi_core/src/design/app_metrics.dart';
 import 'package:swi_core/src/design/app_tone.dart';
 
-/// A passing message at the top of the screen: saved, sent, refused.
+/// A passing message at the top of the screen: saved, sent, refused. On a
+/// phone it is under the title bar, whose back button stays in reach.
 ///
 /// A plain card with the tone in its icon alone. It stays long enough to be
 /// read, longer when it carries bad news or a button, waits under a mouse,
@@ -132,8 +133,9 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final tokens = context.appTokens;
     final color = widget.tone.color(tokens);
+    final titleBar = AppScreen.of(context) == AppScreen.phone ? kToolbarHeight : 0.0;
     return Positioned(
-      top: MediaQuery.viewPaddingOf(context).top + AppSpacing.sm,
+      top: MediaQuery.viewPaddingOf(context).top + titleBar + AppSpacing.sm,
       left: AppSpacing.md,
       right: AppSpacing.md,
       child: Align(

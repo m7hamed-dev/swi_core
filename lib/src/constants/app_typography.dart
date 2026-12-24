@@ -47,13 +47,15 @@ class AppTypography {
   //! Display: the one large number or word on a page.
   static const display = TextStyle(fontFamily: _f, fontSize: 32.0, fontWeight: FontWeight.w700, height: 1.25);
 
-  //! Headings: a page's title, a section's.
+  //! Headings: a phone page's own title, a dialog's, a section's.
+  static const pageTitle = TextStyle(fontFamily: _f, fontSize: 26.0, fontWeight: FontWeight.w700, height: 1.3);
   static const headingLarge = TextStyle(fontFamily: _f, fontSize: 24.0, fontWeight: FontWeight.w700, height: 1.3);
   static const heading = TextStyle(fontFamily: _f, fontSize: 20.0, fontWeight: FontWeight.w600, height: 1.35);
 
-  //! Titles: a card's, a dialog's, a list item's.
+  //! Titles: a card's, a dialog's, a list row's.
   static const titleLarge = TextStyle(fontFamily: _f, fontSize: 18.0, fontWeight: FontWeight.w600, height: 1.4);
   static const title = TextStyle(fontFamily: _f, fontSize: 16.0, fontWeight: FontWeight.w600, height: 1.45);
+  static const rowTitle = TextStyle(fontFamily: _f, fontSize: 15.0, fontWeight: FontWeight.w600, height: 1.45);
   static const titleSmall = TextStyle(fontFamily: _f, fontSize: 14.0, fontWeight: FontWeight.w600, height: 1.45);
 
   //! Body: running text.

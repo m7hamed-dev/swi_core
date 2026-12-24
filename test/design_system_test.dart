@@ -236,6 +236,20 @@ void main() {
       expect(find.text('Deleted'), findsNothing);
     });
 
+    testWidgets('leaves a phone\'s title bar, and its back button, in reach', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(app());
+      AppToast.show(page, message: 'Saved');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      final card = find.ancestor(of: find.text('Saved'), matching: find.byType(DecoratedBox)).last;
+      expect(tester.getTopLeft(card).dy, greaterThanOrEqualTo(kToolbarHeight));
+      AppToast.dismiss();
+      await tester.pump();
+    });
+
     testWidgets('goes with the app it was shown over', (tester) async {
       await tester.pumpWidget(app());
       AppToast.show(page, message: 'Saved');
